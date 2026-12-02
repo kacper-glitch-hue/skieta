@@ -1,0 +1,115 @@
+# ==========================================================
+#              SKARPETA ŚWIĄTECZNA - CONFIG.YML
+# Kolory: &c, &l itd. oraz hex w formacie &#rrggbb
+# Po zmianach wpisz /skarpeta reload
+# ==========================================================
+#
+# Jak działa: trzymasz skarpetę w ręce i uderzasz gracza.
+#   - Ty dostajesz efekty z "user-effects"
+#   - Trafiony gracz dostaje efekty z "hit-effects"
+#   - Potem włącza się cooldown
+
+# Cooldown w sekundach (liczony od trafienia). 0 = brak cooldownu
+cooldown-seconds: 30
+
+# ID itemu z ItemsAdder w formacie namespace:id (to daje teksturę).
+# Zostaw puste, jeśli nie używasz ItemsAdder - wtedy użyty będzie
+# "material" i "custom-model-data" z sekcji item poniżej.
+itemsadder-id: "custom:skarpeta_swiateczna"
+
+# Regiony WorldGuard, w których skarpeta NIE działa (wielkość liter bez znaczenia).
+# Blokada działa na uderzającego ORAZ na trafionego gracza.
+blocked-regions:
+  - "spawn"
+  - "bezpieczna-strefa"
+  - "non-pvp"
+  - "strefa-bezpieczna"
+  - "safezone"
+
+# true = dodatkowo bierze listę blocked-regions z configu eventówek (skypvp-core)
+use-eventowki-blocked-regions: true
+
+# Efekty dla gracza trzymającego skarpetę (po trafieniu kogoś)
+# Nazwy efektów jak w Minecraft: strength, blindness, speed, regeneration...
+user-effects:
+  strength:
+    duration-seconds: 5
+    amplifier: 0   # 0 = poziom I, 1 = poziom II
+
+# Efekty dla trafionego gracza
+hit-effects:
+  blindness:
+    duration-seconds: 5
+    amplifier: 0
+
+# Wygląd przedmiotu (nazwa i lore działają zawsze)
+item:
+  # Poniższe 2 opcje są używane tylko gdy itemsadder-id jest puste
+  # albo ItemsAdder nie ma na serwerze / nie ma takiego itemu
+  material: "STICK"
+  custom-model-data: 0
+  glow: false
+  name: "&c&lŚwiąteczna &a&lSkarpeta"
+  lore:
+    - "&8✕ &fUderz gracza trzymając skarpetę:"
+    - "&8  ✕ &fTy dostajesz &cSiłę I &f(5s)"
+    - "&8  ✕ &fTrafiony dostaje &8Ślepotę &f(5s)"
+    - ""
+    - "&8✕ &7Przedmiot jest &awielorazowy"
+
+messages:
+  blocked-region: "&8[&c!&8] &7Użycie tego przedmiotu w tym miejscu jest &czablokowane&7."
+  cooldown: "&8[&6⏱&8] &7Odczekaj jeszcze &e%time%s&7, aby użyć skarpety."
+  given-sender: "&8[&a✔&8] &7Dałeś skarpetę graczowi &f%player%&7."
+  given-target: "&8[&a✔&8] &7Otrzymałeś &c&lŚwiąteczną Skarpetę&7."
+  reloaded: "&8[&a✔&8] &7Konfiguracja skarpety przeładowana."
+  no-permission: "&8[&c!&8] &cBrak uprawnień."
+  player-not-found: "&8[&c!&8] &7Gracz &f%player% &7jest offline."
+  usage: "&8[&c!&8] &7Użycie: &e/skarpeta give [gracz] [ilość] &8| &e/skarpeta laska [gracz] [ilość] &8| &e/skarpeta reload"
+
+# ==========================================================
+#        LASKA CUKROWA ("Cukrowy Haczyk")
+# Prawy klik: przyciąga do Ciebie gracza, na którego patrzysz
+# (musi być w zasięgu 15 bloków; działa też przez ściany).
+# Daj: /skarpeta laska albo /eventowki give <nick> laska
+# ==========================================================
+laska:
+  # Cooldown w sekundach (0 = brak)
+  cooldown-seconds: 20
+  # Zasięg haczyka w blokach (limit)
+  range: 15.0
+  # true = przyciąga przez ściany (teleportuje gracza przed Ciebie)
+  # false = klasyczne szarpnięcie, które wymaga braku ścian po drodze
+  through-walls: true
+  # Siła przyciągania (większa = mocniej szarpie) i lekkie podbicie w górę
+  pull-strength: 1.4
+  lift: 0.3
+  # ID itemu z ItemsAdder (namespace:id) dla tekstury. Puste = zwykły material poniżej
+  itemsadder-id: "custom:laska_cukrowa"
+
+  # Efekty dla przyciągniętego gracza (nazwy jak w Minecraft)
+  target-effects:
+    slowness:
+      duration-seconds: 2
+      amplifier: 0
+  # Efekty dla użytkownika laski (domyślnie brak)
+  user-effects: {}
+
+  item:
+    # Używane tylko, gdy itemsadder-id jest puste albo ItemsAdder go nie zna
+    material: "STICK"
+    custom-model-data: 0
+    glow: true
+    name: "&c&lCukrowy &f&lHaczyk"
+    lore:
+      - "&8✕ &fPrawy klik: &cprzyciąga &fgracza, na którego patrzysz"
+      - "&8✕ &fZasięg: &e15 bloków &8| &fZwalnia na chwilę"
+      - ""
+      - "&8✕ &7Przedmiot jest &awielorazowy"
+
+  messages:
+    cooldown: "&8[&6⏱&8] &7Haczyk odpoczywa jeszcze &e%time%s&7."
+    blocked-region: "&8[&c!&8] &7Użycie tego przedmiotu w tym miejscu jest &czablokowane&7."
+    no-target: "&8[&c!&8] &7Nie ma nikogo na celowniku."
+    given-sender: "&8[&a✔&8] &7Dałeś &c&lCukrowy Haczyk &7graczowi &f%player%&7."
+    given-target: "&8[&a✔&8] &7Otrzymałeś &c&lCukrowy Haczyk&7."
